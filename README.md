@@ -33,6 +33,39 @@ feature/task-management
 وضعیت هر وظیفه می‌تواند شامل انجام‌نشده، در حال انجام و تکمیل‌شده باشد.
 
 ## اعضای تیم
+## Docker Setup
+
+### Build the Docker image
+```bash
+docker build -t smart-team-task-manager .
+```
+
+### Run the container
+```bash
+docker run -d --name task-manager -p 3000:3000 smart-team-task-manager
+```
+
+### Test the API
+
+Open: http://localhost:3000
+
+Expected response:
+```json
+{
+  "message": "Smart Team Task Manager API",
+  "status": "running"
+}
+```
+
+### Stop the container
+```bash
+docker stop task-manager
+docker rm task-manager
+```
+
+### Automated testing
+
+GitHub Actions builds the Docker image, runs the container, and checks the server response.
 
 هر وظیفه می‌تواند به یکی از اعضای تیم اختصاص داده شود تا مسئولیت انجام آن مشخص باشد.
 
